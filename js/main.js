@@ -76,9 +76,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Hero Text Animation on Load
-    const heroElements = document.querySelectorAll('#hero .fade-in');
-    setTimeout(() => {
-        heroElements.forEach(el => el.classList.add('active'));
-    }, 100);
+    // 6. FAQ Accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', () => {
+            // Close other items
+            faqItems.forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('active');
+                }
+            });
+            // Toggle current item
+            item.classList.toggle('active');
+            
+            // Toggle plus/minus icon
+            const icon = question.querySelector('.plus');
+            if (item.classList.contains('active')) {
+                icon.textContent = '−';
+            } else {
+                icon.textContent = '+';
+            }
+        });
+    });
 });
